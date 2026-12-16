@@ -1,9 +1,26 @@
+# Environment variables
 .env
-.venv/
+.env.*
+!.env.example
+
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Database and uploaded files
+*.db
+*.sqlite
+*.sqlite3
+storage/
+
+# Frontend
 node_modules/
 dist/
-*.db
-storage/documents/*
-storage/vector_index/*
-!storage/**/.gitkeep
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
