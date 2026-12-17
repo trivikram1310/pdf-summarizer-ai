@@ -16,6 +16,9 @@ def test_isolation_and_pdf(monkeypatch):
     monkeypatch.setattr(provider, "embed", lambda t: [[1.0, 0.0] for _ in t])
     monkeypatch.setattr(provider, "generate", lambda s, turns: seen.append(turns) or "ok")
     c = TestClient(app)
+    token = c.post("/api/register", json={"name": "alice", "password": "password123"}).json()["token"]
+    other = c.post("/api/register", json={"name": "bob", "password": "password123"}).json()["token"]
+    c.headers["Authorization"] = f"Bearer {token}"
     a, b = (c.post("/api/conversations").json()["id"] for _ in range(2))
     doc = pymupdf.open()
     doc.new_page().insert_text((72, 72), "SECRET-A")
@@ -25,3 +28,10 @@ def test_isolation_and_pdf(monkeypatch):
     assert "SECRET-A" in str(seen[0]) and "SECRET-A" not in str(seen[1])
     for i in (a, b):
         assert c.delete(f"/api/conversations/{i}").status_code == 200
+    mine = c.post("/api/conversations").json()["id"]
+    c.headers["Authorization"] = f"Bearer {other}"
+    assert c.get("/api/conversations").json() == []
+    assert c.get(f"/api/conversations/{mine}/messages").status_code == 404
+    assert c.delete(f"/api/conversations/{mine}").status_code == 404
+    c.headers.pop("Authorization")
+    assert c.get("/api/conversations").status_code == 401

@@ -23,34 +23,14 @@ button.active { background: #e6e6e6; color: #000; }
 .about { top: 90px; bottom: 24px; transform: none; overflow-y: auto; }
 .about p { text-transform: none; white-space: pre-wrap; margin-bottom: 1em; }
 @media (max-width: 760px) { .tags { display: flex; } .about { top: 260px; } }
-.command { width: 100%; font: inherit; color: var(--text); background: var(--chip); border: 1px solid var(--line); padding: 10px; margin-bottom: 2.2em; }
-.dev { position: absolute; top: 90px; bottom: 24px; left: 460px; right: 510px; overflow-y: auto; border: 1px solid var(--line); padding: 18px; text-transform: none; }
-.dev p { margin-bottom: 2.2em; }
-.dev li { list-style: none; padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-.dev span { color: var(--muted); }
-@media (max-width: 1300px) { .dev { display: none; } }
-/* Center particle avatar */
-.particle-avatar {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.particle-avatar canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Keep existing interface above the particle model */
-.brand,
-.counter,
-.tags,
-.list,
-.about {
-  z-index: 2;
-}
+.login { width: 300px; margin: 25vh auto 0; } .command { display: block; width: 100%; font: inherit; color: inherit; background: var(--chip); border: 0; padding: 10px; margin: 8px 0; }
+#stage { position: fixed; inset: 0; z-index: 0; }
+#stage canvas { display: block; }
+.ui { z-index: 1; }
+.loader { position: fixed; inset: 0; z-index: 2; pointer-events: none; transition: opacity .5s .15s; }
+.loader.ready { opacity: 0; }
+.loader svg, .num, .cap { position: absolute; top: 50%; left: 50%; translate: -50% -50%; white-space: nowrap; }
+.num { font-size: 34px; translate: -50% -60%; }
+.cap { font-size: 11px; opacity: .5; translate: -50% 26px; }
+circle { fill: #f0e5c82e; }
+circle[data-on] { fill: #f0e5c8; r: 2.2px; }
